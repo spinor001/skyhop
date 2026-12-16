@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#63cdfa"><title>云岛弹跳赛 · Skyhop</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="hud">
+<header>
+<section class="team"><img id="avatar0"><div><strong>蓝队</strong><small>0 / 6</small><div class="health"><i></i><b>100 / 100</b></div></div></section>
+<div class="round"><span id="round"></span><div id="wind"></div></div>
+<section class="team red"><img id="avatar1"><div><strong>红队</strong><small>0 / 6</small><div class="health"><i></i><b>100 / 100</b></div></div></section>
+</header>
+<aside><button id="sound" aria-label="音效"></button><button id="pause" aria-label="暂停">Ⅱ</button></aside>
+<button id="shop">武器商城</button><button id="menu">切换模式</button><div id="stats"></div><div id="banner"></div>
+<footer><div id="tip"></div>
+<div class="items">
+<button data-type="0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#189dff" stroke="#87f6ff" stroke-width="4"/><path fill="white" d="M30 11l5 12 14 2-10 9 2 13-11-6-12 6 3-13-10-9 14-2Z"/></svg>星光弹</button>
+<button data-type="1"><svg viewBox="0 0 60 60"><g fill="#bf77ff" stroke="#f5caff" stroke-width="3"><circle cx="30" cy="17" r="12"/><circle cx="15" cy="42" r="12"/><circle cx="45" cy="42" r="12"/></g></svg>三连弹<sup>1</sup></button>
+<button data-type="2"><svg viewBox="0 0 60 60"><path fill="#ffa824" stroke="#ffec92" stroke-width="4" d="M32 4Q30 18 47 25L48 16Q67 51 31 55Q1 54 11 28L18 33Q16 19 32 4Z"/><path fill="#fff9b7" d="M30 26Q50 49 30 54Q12 49 30 26"/></svg>烈焰弹<sup>1</sup></button>
+<button data-type="3"><svg viewBox="0 0 60 60" stroke="#8ffaff" stroke-width="5" stroke-linecap="round"><path d="M30 5V55M8 17L52 43M8 43L52 17M21 10L30 19L39 10M21 50L30 41L39 50M9 27L18 36L15 47M51 33L42 24L45 13"/></svg>冰晶<sup>1</sup></button>
+<button data-type="4"><svg viewBox="0 0 60 60"><path fill="#54f4ac" stroke="#c6ffe7" stroke-width="3" d="M22 6H38V22H54V38H38V54H22V38H6V22H22Z"/></svg>春芽<sup>1</sup></button>
+<button data-type="5"><svg viewBox="0 0 60 60"><path fill="#ffcf32" stroke="#fff793" stroke-width="3" d="M31 4H49L35 24H50L15 56L24 34H9Z"/></svg>雷云<sup>1</sup></button>
+</div>
+<div class="controls">
+<div class="angle"><button id="minus">−</button><div>角度<br><b id="angle"></b></div><button id="plus">+</button></div>
+<div class="power"><label for="slider">力度 <b id="power"></b></label><input id="slider" type="range" min="15" max="100" value="65"></div>
+<button id="fire">发 射</button>
+</div>
+</footer>
+</main>
+<dialog>
+<h2></h2><div id="summary"></div>
+<div id="choices">
+<div class="tabs"><button id="pvp">红蓝 2v2 · ×3</button><button id="raid">组队副本 · ×1</button></div>
+<p id="rules"></p>
+<button id="solo">电脑补位开局</button>
+<div class="network">
+<label>联机服务器<input id="address" placeholder="http://主机IP:8188" type="url"></label>
+<div><button id="create">创建房间</button><input id="code" maxlength="6" placeholder="房间码"><button id="join">加入</button></div>
+</div></div>
+<div id="waiting"></div>
+<div id="error" role="alert"></div>
+<button id="openShop">武器商城</button><button id="resume">继续游戏</button><button id="start">开始对战</button><button id="leave">返回大厅</button>
+</dialog>
+<dialog id="store">
+<div class="storehead"><h2>武器商城</h2><span id="gold"></span><button id="closeShop" aria-label="关闭商城">×</button></div>
+<div id="catalog"></div>
+<div id="detail"></div>
+<div class="subhead">动物伙伴 <span>选择一位伙伴出战</span></div>
+<div id="zoo"></div>
+<div id="notice" role="status"></div>
+</dialog>
+<script type="module" src="game.js"></script></body></html>

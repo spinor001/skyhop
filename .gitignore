@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+*.jks
+*.keystore
+*.apk
+*.idsig
+/Skyhop.html
+/Skyhop-source.zip
